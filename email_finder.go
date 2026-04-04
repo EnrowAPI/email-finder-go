@@ -12,11 +12,13 @@ const baseURL = "https://api.enrow.io"
 
 // FindEmailParams contains the parameters for a single email search.
 type FindEmailParams struct {
-	FullName      string `json:"fullname"`
-	CompanyDomain string `json:"company_domain,omitempty"`
-	CompanyName   string `json:"company_name,omitempty"`
-	CountryCode   string `json:"-"`
-	Webhook       string `json:"-"`
+	FullName       string                 `json:"fullname"`
+	CompanyDomain  string                 `json:"company_domain,omitempty"`
+	CompanyName    string                 `json:"company_name,omitempty"`
+	Custom         map[string]interface{} `json:"custom,omitempty"`
+	CountryCode    string                 `json:"-"`
+	RetrieveGender *bool                  `json:"-"`
+	Webhook        string                 `json:"-"`
 }
 
 // FindEmailsSearch represents a single search entry within a bulk request.
@@ -29,9 +31,10 @@ type FindEmailsSearch struct {
 
 // FindEmailsParams contains the parameters for a bulk email search.
 type FindEmailsParams struct {
-	Searches    []FindEmailsSearch `json:"searches"`
-	CountryCode string             `json:"-"`
-	Webhook     string             `json:"-"`
+	Searches       []FindEmailsSearch `json:"searches"`
+	CountryCode    string             `json:"-"`
+	RetrieveGender *bool              `json:"-"`
+	Webhook        string             `json:"-"`
 }
 
 // EmailResult represents the response from a single email search.
@@ -105,8 +108,9 @@ func request(apiKey, method, path string, body interface{}) ([]byte, error) {
 }
 
 type settings struct {
-	CountryCode string `json:"country_code,omitempty"`
-	Webhook     string `json:"webhook,omitempty"`
+	CountryCode    string `json:"country_code,omitempty"`
+	RetrieveGender *bool  `json:"retrieve_gender,omitempty"`
+	Webhook        string `json:"webhook,omitempty"`
 }
 
 // FindEmail starts a single email search and returns the initial result.
@@ -120,10 +124,16 @@ func FindEmail(apiKey string, params FindEmailParams) (*EmailResult, error) {
 	if params.CompanyName != "" {
 		body["company_name"] = params.CompanyName
 	}
-	if params.CountryCode != "" || params.Webhook != "" {
+	if params.Custom != nil {
+		body["custom"] = params.Custom
+	}
+	if params.CountryCode != "" || params.Webhook != "" || params.RetrieveGender != nil {
 		s := settings{}
 		if params.CountryCode != "" {
 			s.CountryCode = params.CountryCode
+		}
+		if params.RetrieveGender != nil {
+			s.RetrieveGender = params.RetrieveGender
 		}
 		if params.Webhook != "" {
 			s.Webhook = params.Webhook
@@ -179,10 +189,13 @@ func FindEmails(apiKey string, params FindEmailsParams) (*BulkEmailResult, error
 	body := map[string]interface{}{
 		"searches": searches,
 	}
-	if params.CountryCode != "" || params.Webhook != "" {
+	if params.CountryCode != "" || params.Webhook != "" || params.RetrieveGender != nil {
 		s := settings{}
 		if params.CountryCode != "" {
 			s.CountryCode = params.CountryCode
+		}
+		if params.RetrieveGender != nil {
+			s.RetrieveGender = params.RetrieveGender
 		}
 		if params.Webhook != "" {
 			s.Webhook = params.Webhook
