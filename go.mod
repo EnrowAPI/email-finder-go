@@ -1,3 +1,3 @@
-module github.com/enrow/email-finder-go
+module github.com/EnrowAPI/email-finder-go
 
 go 1.21

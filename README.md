@@ -1,7 +1,9 @@
 # Email Finder - Go Library
 
-[![Go Reference](https://pkg.go.dev/badge/github.com/enrow/email-finder-go.svg)](https://pkg.go.dev/github.com/enrow/email-finder-go)
+[![Go Reference](https://pkg.go.dev/badge/github.com/EnrowAPI/email-finder-go.svg)](https://pkg.go.dev/github.com/EnrowAPI/email-finder-go)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
+[![GitHub stars](https://img.shields.io/github/stars/EnrowAPI/email-finder-go)](https://github.com/EnrowAPI/email-finder-go)
+[![Last commit](https://img.shields.io/github/last-commit/EnrowAPI/email-finder-go)](https://github.com/EnrowAPI/email-finder-go/commits)
 
 Find verified professional email addresses from a name and company. Integrate email discovery into your sales pipeline, CRM sync, or lead generation workflow.
 
@@ -10,7 +12,7 @@ Powered by [Enrow](https://enrow.io) -- works on catch-all domains, only charged
 ## Installation
 
 ```bash
-go get github.com/enrow/email-finder-go
+go get github.com/EnrowAPI/email-finder-go
 ```
 
 Requires Go 1.21+. Zero dependencies.
@@ -24,7 +26,7 @@ import (
 	"fmt"
 	"log"
 
-	emailfinder "github.com/enrow/email-finder-go"
+	emailfinder "github.com/EnrowAPI/email-finder-go"
 )
 
 func main() {
@@ -110,7 +112,7 @@ Paid plans start at **$17/mo** for 1,000 emails up to **$497/mo** for 100,000 em
 ## Documentation
 
 - [Enrow API documentation](https://docs.enrow.io)
-- [Full Enrow SDK](https://github.com/enrow/enrow-go) -- includes email verifier, phone finder, reverse email lookup, and more
+- [Full Enrow SDK](https://github.com/EnrowAPI/enrow-go) -- includes email verifier, phone finder, reverse email lookup, and more
 
 ## License
 
